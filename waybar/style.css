@@ -12,7 +12,7 @@ window#waybar {
     color: #ffffff;
     transition-property: background-color;
     transition-duration: .5s;
-    background-image: url("/home/3speed/Downloads/grassblock_1280x32_half.png");
+    background-image: url("grassblock_1280x32_half.png");
     border-radius: 6px;
 }
 
