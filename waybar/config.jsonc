@@ -201,7 +201,6 @@
         "format-linked": "{ifname} (No IP) ",
         "format-disconnected": "Disconnected ⚠",
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
-        //"on-click": "~/.config/waybar/wifi-refresh.sh"
     },
     "pulseaudio": {
         "scroll-step": 1, // %, can be a float

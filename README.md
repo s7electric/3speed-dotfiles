@@ -3,6 +3,7 @@
 hyprland
 hyprlock
 hyprpaper
+hyprsunset
 waybar
 wofi
 kitty
@@ -16,12 +17,12 @@ $ cd 3speed-dotfiles/
 $ make install
 ```
 # Note on included utilities
-There are a number of basic shell scripts used for automating some buttons and the like. The following need to be added to the passwordless sudo permissions. A complete list is below:
+### Wireguard
+There are a number of optional basic shell scripts used for automating some buttons and the like.
+To use the VPN component, Wireguard needs to be installed and configured. Otherwise, the button will not appear on waybar. The link name can be changed by exporting the VPN_LINK environment variable. Also, the following need to be added to the passwordless sudo permissions. A complete list is below:
 ```
-/bin/wg show
-/bin/wg-quick up <link name>
-/bin/wg-quick down <link name>
+/bin/wg
+/bin/wg-quick
 ```
-For the VPN scripts, wireguard needs to be installed and configured. Otherwise, the button will not appear on waybar. The link name can be changed depending on usage.
-
+### On-screen Keyboard
 For the keyboard script, wvkbd-mobintl needs to be installed. Otherwise, the button will not appear on waybar.
