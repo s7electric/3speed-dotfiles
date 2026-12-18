@@ -1,7 +1,7 @@
 * {
     /* `otf-font-awesome` is required to be installed for icons */
     font-family: MonocraftNerdFont, FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 9px;
+    font-size: 11px;
     min-height: 0;
 }
 
@@ -84,19 +84,16 @@ button {
 
 /* ----- COMMON ----- */
 #clock,
-#battery,
 #network,
 #pulseaudio,
 #tray,
 #power-profiles-daemon,
-#custom-vpn,
-#custom-keyboard,
+/* #custom-vpn, */
 #cpu,
 /* #mpd, */
 #memory,
 /* #disk, */
 #temperature,
-#battery,
 #backlight {
     padding-right: 7px;
     padding-left: 7px;
@@ -110,10 +107,10 @@ button {
 #network,
 #pulseaudio,
 #tray,
-#power-profiles-daemon,
 /* #mpd, */
-#custom-keyboard,
-#custom-vpn {
+/* #custom-vpn, */
+#power-profiles-daemon
+{
     margin-top: 2px;
     margin-bottom: 3px;
     border-radius: 6px;
@@ -124,7 +121,6 @@ button {
 #cpu,
 #memory,
 /* #disk, */
-#battery,
 #temperature,
 #backlight {
     margin-top: 3px;
@@ -161,7 +157,7 @@ button {
     background-color: rgba(161, 185, 183, 0.907);
     
 }
-#custom-vpn.disconnected {
+/* #custom-vpn.disconnected {
     background-color: #8c112d;
 }
 #custom-vpn.connected {
@@ -172,43 +168,13 @@ button {
 }
 #custom-vpn.connected:hover {
     background-color: #39cf60;
-}
-#custom-keyboard {
-    background-color: #27524d;
-}
-#custom-keyboard:hover {
-    background-color: #448e85;
-}
-
-#battery {
-    color: #000000;
-    background-color: rgba(255, 255, 255, 0.6);
-}
-/* #battery:hover {
-    background-color: rgba(255, 255, 255, 0.85);
 } */
-
-#battery.charging, #battery.plugged {
-    color: #ffffff;
-    background-color: #26A65B;
-}
 
 @keyframes blink {
     to {
         background-color: #ffffff;
         color: #000000;
     }
-}
-
-/* Using steps() instead of linear as a timing function to limit cpu usage */
-#battery.critical:not(.charging) {
-    background-color: #f53c3c;
-    color: #ffffff;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
 }
 
 #power-profiles-daemon {

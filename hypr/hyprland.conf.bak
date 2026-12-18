@@ -23,13 +23,10 @@
 ################
 
 # See https://wiki.hypr.land/Configuring/Monitors/
-monitor= , 1920x1200@60 ,auto , auto
-monitor= HDMI-A-1, 1280x720@60, auto, auto
-
-# unscale XWayland
-xwayland {
-  force_zero_scaling = true
-}
+# monitor=,preferred,auto,auto
+monitor = DP-2, 1920x1080@144, 0x0, 1
+monitor = DP-3, 2560x1440@240, 1921x-140, 1, bitdepth, 10
+monitor = HDMI-A-1, 1680x1050@60, 4481x260, 1
 
 ###################
 ### MY PROGRAMS ###
@@ -40,14 +37,12 @@ xwayland {
 # Set programs that you use
 $terminal = kitty
 $fileManager = thunar
-$drun = wofi --show drun
-$dmenu = ~/.local/bin/wofi_output.sh $(~/.local/bin/wofi_input.sh | wofi --show dmenu)
+$menu = wofi --show drun --gtk-dark
 $browser = firefox
+#$screenSnipEdit = XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway QT_QPA_PLATFORM=wayland flameshot gui
 $screenSnipEdit = grim -g "$(slurp)" - | swappy -f -
 $screenSnip = grim -g "$(slurp)" - | wl-copy
 $notification = dunst
-$emergencyShell = kitty /bin/sh
-
 
 #################
 ### AUTOSTART ###
@@ -59,14 +54,17 @@ $emergencyShell = kitty /bin/sh
 # exec-once = $terminal
 # exec-once = nm-applet &
 # exec-once = waybar & hyprpaper & firefox
-exec-once = $terminal
 exec-once = waybar
-exec-once = hyprpaper -c /home/3speed/.config/hypr/hyprpaper.conf
-exec-once = hyprsunset -t 3000 -g 95
 exec-once = $browser
-exec-once = $notification
-exec-once = goofcord
+exec-once = hyprpaper -c /home/3speed/.config/hypr/hyprpaper.conf
+exec-once = hyprsunset -t 2800 -g 85
 
+exec-once = sleep 4 && $notification
+exec-once = sleep 4 && goofcord
+exec-once = sleep 4 && openrgb
+exec-once = sleep 4 && flameshot
+# exec-once = steam
+exec-once = sleep 4 && mpvpaper -o "no-audio -- loop-playlist shuffle --hwdec=nvdec" DP-3 ~/wallpapers/slowed/
 
 #############################
 ### ENVIRONMENT VARIABLES ###
@@ -76,6 +74,11 @@ exec-once = goofcord
 
 env = XCURSOR_SIZE,24
 env = HYPRCURSOR_SIZE,24
+env = LIBVA_DRIVER_NAME,nvidia
+env = __GLX_VENDOR_LIBRARY_NAME,nvidia
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+env = NVD_BACKEND,direct
+env = xx_color_
 
 
 ###################
@@ -104,9 +107,9 @@ env = HYPRCURSOR_SIZE,24
 # https://wiki.hypr.land/Configuring/Variables/#general
 general {
     gaps_in = 2
-    gaps_out = 2
+    gaps_out = 6
 
-    border_size = 1
+    border_size = 2
 
     # https://wiki.hypr.land/Configuring/Variables/#variable-types for info about colors
     col.active_border = rgba(1fd90fee) rgba(1fd90fee) 45deg
@@ -191,10 +194,10 @@ animations {
 # windowrule = rounding 0, floating:0, onworkspace:f[1]
 
 # See https://wiki.hypr.land/Configuring/Dwindle-Layout/ for more
-dwindle {
-    # pseudotile = true # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
-    preserve_split = true # You probably want this
-}
+#dwindle {
+#pseudotile = true # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
+#    preserve_split = true # You probably want this
+#}
 
 # See https://wiki.hypr.land/Configuring/Master-Layout/ for more
 master {
@@ -222,7 +225,9 @@ input {
 
     follow_mouse = 1
 
-    sensitivity = 0 # -1.0 - 1.0, 0 means no modification.
+    sensitivity = 0.465 # -1.0 - 1.0, 0 means no modification.
+    accel_profile = flat
+    # force_no_accel = 1
 
     touchpad {
         natural_scroll = true
@@ -236,7 +241,7 @@ gesture = 3, horizontal, workspace
 # See https://wiki.hypr.land/Configuring/Keywords/#per-device-input-configs for more
 device {
     name = epic-mouse-v1
-    sensitivity = -0.5
+    sensitivity = 1
 }
 
 
@@ -248,23 +253,22 @@ device {
 $mainMod = SUPER # Sets "Windows" key as main modifier
 
 # Example binds, see https://wiki.hypr.land/Configuring/Binds/ for more
-bind = $mainMod, T, exec, $terminal
+bind = $mainMod SHIFT, T, exec, $terminal
 bind = $mainMod, C, killactive
 bind = $mainMod, M, exit,
 bind = $mainMod, E, exec, $fileManager
 bind = $mainMod, V, togglefloating,
-bind = $mainMod, R, exec, $drun
-bind = $mainMod  SHIFT, T, exec, $dmenu
+bind = $mainMod, R, exec, $menu
 bind = $mainMod, P, pseudo, # dwindle
-# bind = $mainMod, J, togglesplit, # dwindle
-bind = $mainMod, L, exec, hyprlock
-bind = $mainMod  SHIFT, X, exec, $emergencyShell
+#bind = $mainMod, J, togglesplit, # dwindle
+bind = $mainMod, B, exec, $browser
 
 # Move focus with mainMod + arrow keys
 bind = $mainMod, left, movefocus, l
 bind = $mainMod, right, movefocus, r
 bind = $mainMod, up, movefocus, u
 bind = $mainMod, down, movefocus, d
+bind = $mainMod, L, exec, hyprlock
 
 # Switch workspaces with mainMod + [0-9]
 bind = $mainMod, 1, workspace, 1
@@ -319,6 +323,7 @@ bindl = , XF86AudioPrev, exec, playerctl previous
 # Custom
 bind = $mainMod SHIFT, Print, exec, $screenSnipEdit
 bind = $mainMod, Print, exec, $screenSnip
+bind = , Print, exec, f=$(mktemp --suffix=.png) && grim "$f" && pinta "$f"
 
 ##############################
 ### WINDOWS AND WORKSPACES ###
@@ -331,23 +336,69 @@ bind = $mainMod, Print, exec, $screenSnip
 # windowrule = float,class:^(kitty)$,title:^(kitty)$
 
 # Ignore maximize requests from apps. You'll probably like this.
-windowrule = suppress_event maximize, match:class *
+#windowrule = suppress_event maximize, match:class:*
+windowrule {
+	name = supressevent
+	match:class = *
+}
+  
 
 # Fix some dragging issues with XWayland
-windowrule = no_focus 0,match:class ^$,match:title ^$,match:xwayland 1,match:float 1,match:fullscreen 0,match:pin 0
+windowrule = no_focus on,match:class ^$,match:title ^$,match:xwayland 1,match:float 1,match:fullscreen 0,match:pin 0
 
+# xwaylandvideobridge
+windowrule {
+    name = xwayland-video-bridge-fixes
+    match:class = xwaylandvideobridge
+
+    no_initial_focus = true
+    no_focus = true
+    no_anim = true
+    no_blur = true
+    max_size = 1 1
+    opacity = 0.0
+}
+
+# flameshot
+#windowrule = move 0 0,class:(flameshot)
+#windowrule = pin,class:(flameshot)
+#windowrule = noborder,class:(flameshot)
+#windowrule = stayfocused,class:(flameshot)
+#windowrule = float,class:(flameshot)
+
+windowrule {
+	name = flameshot-fixes
+	match:class = flameshot
+	move = 0 0
+	pin = one
+	#borderless = true
+	stay_focused = true
+	float = true
+}
 windowrule {
 	name = firefox-workspace
 	match:class = firefox
-	workspace = 2
+	workspace = 1
 }
 windowrule {
 	name = goofcord-workspace
 	match:class = goofcord
-	workspace = 1
+	workspace = 3
 }
 windowrule {
-    name=codium-workspace
-    match:class = codium
-    workspace = 3
+	name = cs2
+	match:class = cs2
+	fullscreen = true
+	immediate = true
 }
+windowrule {
+	name = openrgb
+	match:class = openrgb
+	workspace = 3
+}
+
+workspace=1, monitor:DP-2
+workspace=3, monitor:HDMI-A-1
+workspace=2, monitor:DP-3
+source = /home/3speed/.config/hypr/openwhispr-binds.conf
+

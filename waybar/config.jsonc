@@ -1,5 +1,6 @@
 // -*- mode: jsonc -*-
 {
+    "output": "!DP-3",
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
     "height": 24, // Waybar height (to be removed for auto height)
@@ -27,10 +28,9 @@
         // "battery#bat2",
     ],
     "modules-right": [
-        "custom/keyboard",
         "pulseaudio",
         "network",
-        "custom/vpn",
+        // "custom/vpn",
         "clock",
         "tray",
         "custom/power"
@@ -52,28 +52,17 @@
     //         "default": ""
     //     }
     // },
-    "custom/vpn": {
-        "return-type": "json",
-        "format": "VPN {icon}",
-        "format-icons": {
-            "connected": "🔒",
-            "disconnected": "🔓"
-        },
-        "exec":"$HOME/.config/waybar/vpn-status.sh",
-        "interval":2,
-        "on-click": "$HOME/.config/waybar/vpn-toggle.sh"
-    },
-    "custom/keyboard": {
-        "return-type": "json",
-        "format": "KBD {icon}",
-        "format-icons": {
-            "on": "",
-            "off": ""
-        },
-        "exec":"$HOME/.config/waybar/keyboard-status.sh",
-        "interval":2,
-        "on-click": "if [[ $(pidof wvkbd-mobintl) ]]; then pkill wvkbd-mobintl; else wvkbd-mobintl; fi"
-    },
+    // "custom/vpn": {
+    //     "return-type": "json",
+    //     "format": "VPN {icon}",
+    //     "format-icons": {
+    //         "connected": "🔒",
+    //         "disconnected": "🔓"
+    //     },
+    //     "exec":"$HOME/.config/waybar/vpn-status.sh",
+    //     "interval":2,
+    //     "on-click": "$HOME/.config/waybar/vpn-toggle.sh"
+    // },
     // "keyboard-state": {
     //     "numlock": true,
     //     "capslock": true,
@@ -153,7 +142,7 @@
     // },
     "temperature": {
         // "thermal-zone": 2,
-        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
         "critical-threshold": 80,
         // "format-critical": "{temperatureC}°C {icon}",
         "format": "{temperatureC}°C {icon}",
@@ -164,24 +153,6 @@
         "format": "{percent}% {icon}",
         "format-icons": ["", "", "", "", "", "", "", "", ""]
     },
-    "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{time} {icon}  ({capacity}%)",
-        // "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        // "format-alt": "BAT: {capacity}% {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-    // "battery#bat2": {
-    //     "bat": "BAT2"
-    // },
     "power-profiles-daemon": {
       "format": "{icon}",
       "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
